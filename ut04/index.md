@@ -1,1 +1,7 @@
 - [Practica pr0401](./pr0401.md)
+- [Practica pr0402](./pr0402.md)
+- [Script pr0402](./pr0402.ps1)
+- [Practica pr0403](./pr0403.md)
+- [Script pr0404](./pr0404.ps1)
+- [Practica pr0405](./pr0405.ps1)
+- [Script pr0406](./pr0406.ps1)

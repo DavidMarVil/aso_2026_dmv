@@ -1,21 +1,31 @@
 # Bloque1: Tipado dinamico, estatico y tipos basicos
 $recurso="8080"
-Write-Host $recurso
+Write-Host $recurso.GetType()
 
 $recurso="Puerto http " 
-Write-Host "$recurso"
+Write-Host $recurso.GetType()
 
 #2.- Forzando el tipado estatico
-[int]$maxconexiones=100
+[int32]$maxconexiones=100
 [bool]$firewallactivo=$true
 
+Write-Host $maxconexiones.GetType()
 $maxconexiones="cien"
 
+# No se puede convertir el valor "cien" al tipo "System.Int32". Error: "La cadena de entrada no 
+# tiene el formato correcto."
+# En C:\ASO_2026\powershell\practica_ut04_3..ps1: 12 Carácter: 1
+# + $maxconexiones="cien"
+# + ~~~~~~~~~~~~~~~~~~~~~
+#    + CategoryInfo          : MetadataError: (:) [], ArgumentTransformationMetadataException
+#    + FullyQualifiedErrorId : RuntimeException
+ 
 
 #3 - Números grandes y precisión financiera
 
 
 [long]$tamanoBackup=2199023255552
+Write-Host $tamanoBackup.GetType()
 
 [decimal]$costeLicencia=149.95d
 [decimal]$iva=31.49d
@@ -23,14 +33,15 @@ $maxconexiones="cien"
 
 Write-Host $total
 
-Write-Host $tamanoBackup
+
 
 #4 - Cálculo de tiempos de ejecución (DateTime y TimeSpan)
 
 [datetime]$fechaActual=Get-Date
 [int]$ano=$fechaActual.Year
 [datetime]$fechalimite=$fechaActual.AddDays(45)
- 
+
+Write-Host "Es el ano" $ano
 Write-Host " $ano La cotrasena caducara en $fechalimite"
 
 
@@ -42,7 +53,7 @@ Start-Sleep -Seconds 3
 
 [timespan]$tiempoTotal=$fin-$inicio
 
-Write-Host "Segundos trancurridos $($tiempoTotal.TotalSeconds)"
+Write-Host "Segundos transcurridos $($tiempoTotal.TotalSeconds)"
 
 
 # Bloque 2: Manipulación de cadenas y expresiones regulares

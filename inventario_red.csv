@@ -1,0 +1,4 @@
+﻿"Device","MAC","RAM","SerialNumber","Status"
+"dev-01","00:1A:2B:3C:4D:5E","512MB","a1b2","ACTIVE"
+"switch-core-02","001a:2b3c:4d5f","2GB","X9Y8Z","MAINTENANCE"
+"router-edge-03","00:1A:2B:3C:4D:60","1024MB","f4e3d2","ACTIVE"

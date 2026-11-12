@@ -1,0 +1,4 @@
+﻿"Method","CleanPath","MaskedIP","ErrorCode"
+"POST","/api/v1/auth/login","192.168.10.XXX","0040"
+"DELETE","/api/v1/admin/drop_table","172.16.254.XXX","0500"
+"GET","/api/v1/user/profile","192.168.10.XXX","0403"

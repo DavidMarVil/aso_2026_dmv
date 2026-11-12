@@ -1,4 +1,3 @@
-
 $logCrudo = @"
 [INFO] ID:8842 :: 2023/11/01_10:00 :: User:admin_01 :: Action:Login_Success
 [ERROR] ID:9921 :: 2023/11/01_10:05 :: User:guest_user :: Action:Auth_Fail (Pass)
@@ -6,52 +5,60 @@ $logCrudo = @"
 [CRITICAL] ID:1001 :: 01-11-2023_10:20 :: User:ROOT :: Action:Service_Stop
 "@
 
-$lineas = $logCrudo.Split("`n")
-$resultados=foreach ($cadena in $lineas) {
+$logCrudo=$logCrudo.Split("`n")
 
-    if (-not $cadena.Trim().StartsWith("[INFO]")) {
+$reporte=foreach ($linea in $logCrudo){
+    if( $linea -notmatch "INFO" ){
+        $parte=$linea -Split "::"
+        $categoria=$parte[0].Trim()
+        $fecha=$parte[1].Trim()
+        $usuario=$parte[2].Trim()
+        $accion=$parte[3].trim()
 
-        $datos = $cadena -split "::"
+        # [INFO] 
+        Write-Host "Procesamiento $categoria"
+        $categoria=$categoria.Replace("[","").Replace("]","")
+        $categoria_procesada=$categoria.Split(" ")[0]
 
-        $id = $datos[0].Replace("[","").Replace("]","").Replace("ID:","").Trim()
+        # ID:8842 
+        Write-Host "Procesamiento $categoria"
+        $id=$categoria.Split(" ")[1]
+        $id_procesado=$id.Replace("ID:","")
 
-        $gravedad = $datos[0].Split("]")[0].Replace("[","").Trim()
+        # 2023/11/01_10:00
+       Write-Host "Procesamiento $fecha"
+       $fecha_divida=$fecha.Replace("/","-").Replace("_"," ").split("-").split(" ").split(":")
+       if($fecha_divida[0].Length -eq 4){
+            $anio=$fecha_divida[0]
+            $mes=$fecha_divida[1]
+            $dia=$fecha_divida[2]
 
-        $usuario = $datos[2].Replace("User:","").Trim().ToLower()
-
-        if ($usuario -eq "root") {
-            $usuario = "administrator"
+        }else{
+            $anio=$fecha_divida[2]
+            $mes=$fecha_divida[1]
+            $dia=$fecha_divida[0]
         }
+            $hora=$fecha_divida[3]
+            $minuto=$fecha_divida[4]
+                 
+        $fecha_procesada=Get-Date -Year $anio -Month $mes -Day $dia -Hour $hora -Minute $minuto
 
-    $fechaLimpia = $campo_fecha.replace('/', '-').replace('_', ' ').trim()
-    
-    $fecha_completa = $fechaLimpia.split(" ")[0]
-    $hora_completa = $fechaLimpia.split(" ")[1]
+       # User:admin_01
+        Write-Host "Procesamiento $usuario"
+       $usuario_procesado=$usuario.ToLower().replace("user:","").replace("root","administrator")
 
-    $hora = $hora_completa.split(':')[0]
-    $minuto = $hora_completa.split(':')[1]
-    $listaFecha = $fecha_completa.split("-")
-    if ($fecha_completa[2] -eq '-') {  
-        $dia = $listaFecha[0]
-        $mes = $listaFecha[1]
-        $anio = $listaFecha[2]
-    } else {
-        $anio = $listaFecha[0]
-        $mes = $listaFecha[1]
-        $dia = $listaFecha[2]
+       # Action:Login_Success
+        Write-Host "Procesamiento $accion"
+       $accion_procesada=$accion.Replace("Action:","")
+
+    [PSCustomObject]@{
+        TimeStamp = $fecha_procesada
+        Severity = $categoria_procesada
+        User = $usuario_procesado
+        EventID= $id_procesado
+        Action = $accion_procesada
     }
-    $fechaLimpia = Get-Date -Year $anio -Month $mes -Day $dia -Hour $hora -Minute $minuto
-
-         [PSCustomObject]@{
-            TimeStamp = $fechafinal
-            Severity  = $gravedad
-            User      = $usuario
-            EventID   = $id
-            Action    = $accion
-        }
-
     }
 }
 
-$resultados | Export-Csv -Path ".\reporte_seguridad.csv" -NoTypeInformation -Encoding UTF8
-
+$reporte | Export-Csv -Path "reporte_seguridad.csv" -Encoding UTF8 -NoTypeInformation

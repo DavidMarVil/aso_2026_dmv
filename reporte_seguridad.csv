@@ -1,4 +1,4 @@
 ﻿"TimeStamp","Severity","User","EventID","Action"
-"2023-11-01 10:05","ERROR","guest_user","ERROR 9921","Auth_Fail (Pass)"
-"2023-11-01 10:15","WARN","dev_team","WARN 8843","Upload_Limit_Exceeded"
-"2023-11-01 10:20","CRITICAL","administrator","CRITICAL 1001","Service_Stop"
+"01/11/2023 10:05:24","ERROR","guest_user","9921","Auth_Fail (Pass)"
+"01/11/2023 10:15:24","WARN","dev_team","8843","Upload_Limit_Exceeded"
+"01/11/2023 10:20:24","CRITICAL","administrator","1001","Service_Stop"

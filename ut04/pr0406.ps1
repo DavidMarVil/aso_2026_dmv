@@ -6,8 +6,7 @@ core_switch_04 | MAC:00:1a:2b:3c:4d:61 | RAM:4GB | SN:7m8n | STATUS:RETIRED
 "@
 
 $inventarioDividido=$inventarioCrudo.Split("`n")
-
-$reporte=foreach ($linea in $inventarioDividido) {
+foreach ($linea in $inventarioDividido) {
     if($linea -notmatch "RETIRED"){
         $partes=$linea.split("|")
         $dispositivo=$partes[0].trim()
@@ -22,9 +21,9 @@ $reporte=foreach ($linea in $inventarioDividido) {
 
         # MAC:00-1A-2B-3C-4D-5E 
         write-host "Procesamiento $dirmac"
-        $dirmac=$dirmac.Replace("-",":").Replace(".",":")
-        $mac_procesada=$dirmac.Replace("MAC:","")
-        
+        $dirmac=$dirmac.Replace("-","").Replace(".","").Replace(":","")
+        $mac_procesada=$dirmac.Replace("MAC","")
+        $mac_procesada.Substring(0,2)+":"+$mac_procesada.Substring(2,3)
         # RAM:512MB
          write-host "Procesamiento $ram"
         $ram_procesada=$ram.Replace("RAM:","")
@@ -48,4 +47,4 @@ $reporte=foreach ($linea in $inventarioDividido) {
     }   
 }
 
-$reporte | Export-Csv -Path "inventario_red.csv" -Encoding UTF8 -NoTypeInformation
+#$reporte | Export-Csv -Path "inventario_red.csv" -Encoding UTF8 -NoTypeInformation

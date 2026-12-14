@@ -1,0 +1,3 @@
+- [Practica pr0501](./pr0501.md)
+- [Practica pr0502](./pr0502.md)
+- [Practica pr0503](./pr0503.md)
